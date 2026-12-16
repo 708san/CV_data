@@ -506,3 +506,7 @@
 - 電力量計v1はCC0 1.0とCOCO注釈を確認。全体写真からラベル付き数字bbox 977件を切り出し、元画像単位でsplit。配布物には数字切り出しのみを収録。
 - 3件の固定Release用ZIPを作成し、manifest・CRC・共通artifact構造を検証。ZIPはTrashNet 42,765,280 bytes（train 1,762 / val 382 / test 383）、ViFoodLabel 187,378,509 bytes、電力量計数字 11,516,398 bytes。
 - 3件の固定Release assetを公開し、公開URLから再取得した全ZIPのSHA-256一致を確認。APIの生徒向け件数を22件に更新しました。
+
+## 2026-12-16 追記：実装同期
+
+候補コード `bd2ee48d6e7e754330f4bb6aa807ecf88759ef13` に EXIF 共通補正、LoRA 依存事前確認、`lesson` モジュール（教材向け依存・実装シグネチャ・固定コミット出所確認）を実装。ネットワーク不要の標準テスト143件から155件に増加し、155件すべて成功。実モデル・Colab・Paddle・LoRAの実推論は未検証。公開・マージは未実施。
