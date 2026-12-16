@@ -8,6 +8,8 @@ import tempfile
 import warnings
 from typing import Any
 
+from ._image_utils import oriented_rgb
+
 
 class OCRError(RuntimeError):
     """OCRモデルの準備・推論に関するエラー。"""
@@ -81,7 +83,7 @@ class OCR:
             raise TypeError("imageには画像ファイルのパスまたはPillow Imageを指定してください。NumPy配列は未対応です。")
         with tempfile.TemporaryDirectory(prefix="cvlesson-ocr-") as temporary_directory:
             path = Path(temporary_directory) / "input.png"
-            image.convert("RGB").save(path, format="PNG")
+            oriented_rgb(image).save(path, format="PNG")
             return self._predict_path(path, "Pillow Image")
 
     def _predict_decoded_image(self, path: Path, source: str) -> OCRResult:
@@ -94,7 +96,7 @@ class OCR:
             ) from exc
         try:
             with Image.open(path) as opened:
-                rgb = opened.convert("RGB")
+                rgb = oriented_rgb(opened)
         except (UnidentifiedImageError, OSError, ValueError) as exc:
             raise OCRError(f"画像を読み取れません。対応形式の画像を指定してください: {path}") from exc
         with tempfile.TemporaryDirectory(prefix="cvlesson-ocr-") as temporary_directory:

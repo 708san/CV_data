@@ -5,6 +5,8 @@ from io import BytesIO
 from pathlib import Path
 from typing import Any
 
+from ._image_utils import oriented_rgb
+
 
 class DisplayError(RuntimeError):
     """画像表示用の変換・描画で発生したエラー。"""
@@ -141,9 +143,9 @@ def _open_rgb(image: Any, image_module: Any):
         if not path.is_file():
             raise FileNotFoundError(f"画像ファイルが見つかりません: {path}")
         with image_module.open(path) as opened:
-            return opened.convert("RGB")
+            return oriented_rgb(opened)
     if isinstance(image, image_module.Image):
-        return image.convert("RGB")
+        return oriented_rgb(image)
     raise TypeError("imageには画像ファイルのパスまたはPillow Imageを指定してください。")
 
 

@@ -6,6 +6,8 @@ import warnings
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
+from ._image_utils import oriented_rgb
+
 from ._torch_utils import choose_torch_device, cuda_device_aliases, normalize_torch_device, torch_device_available
 
 
@@ -80,8 +82,8 @@ def _load_rgb_image(source: Any):
 
     if isinstance(source, Path):
         with Image.open(source) as opened:
-            return opened.convert("RGB")
-    return source.convert("RGB").copy()
+            return oriented_rgb(opened)
+    return oriented_rgb(source)
 
 
 def _normalize_image_input(value: Any, index: int) -> Any:

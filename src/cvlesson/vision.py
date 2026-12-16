@@ -8,6 +8,8 @@ import re
 import warnings
 from typing import Any, Iterable
 
+from ._image_utils import oriented_rgb
+
 from ._torch_utils import choose_torch_device, cuda_device_aliases, normalize_torch_device
 
 
@@ -260,9 +262,9 @@ def _open_image(image: str | Path):
         if not path.is_file():
             raise FileNotFoundError(f"画像ファイルが見つかりません: {path}")
         with Image.open(path) as opened:
-            return opened.convert("RGB")
+            return oriented_rgb(opened)
     if isinstance(image, Image.Image):
-        return image.convert("RGB").copy()
+        return oriented_rgb(image)
     raise TypeError("imageには画像ファイルのパスまたはPillow Imageを指定してください。NumPy配列は未対応です。")
 
 
