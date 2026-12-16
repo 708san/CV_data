@@ -202,3 +202,7 @@ python -m cvlesson.audit festival_icons --check-images --check-similar --report 
 ```
 
 トマトの葉は `festival_icons` を `tomato_leaves` に変更します。GitHub Actionsの手動ワークフローからも実行できます。[詳しい手順](docs/phase1-release-audit.md)をご覧ください。画像の検査は権利の審査とは別です。
+
+### 2コマ演習用の開発候補
+
+`cvlesson.lesson` は授業で使う追加依存・公開API・サンプルデータ・生成AI向けの相談文を実装から取得します。`lesson.verify_install(version=..., commit=...)` で開発候補と公開済みの同番号版を区別します。EXIF付き画像の推論と表示は同じ補正後の座標を使用し、LoRA使用時の依存関係をモデル取得前に確認します。実際のColab推論は確認待ちです。
