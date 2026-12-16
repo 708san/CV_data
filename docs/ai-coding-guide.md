@@ -112,3 +112,7 @@ Orange Fruitは`datasets.get("orange_fruit")`でオレンジの見た目5カテ�
 
 ### 新規2コマ演習の候補版API
 `from cvlesson import lesson`から`lesson.profile(method)`で技術・extra・サンプルID、`lesson.prompt_context(method)`で実装と一致する関数シグネチャと制限を取得できます。methodはocr/detection/segmentation/generation/classification/regressionです。これらはモデルやデータをダウンロードしません。候補版は`lesson.verify_install(version=...,commit=...)`で固定コミットを確認します。OCR/検出/分割の位置はEXIF補正後画像が基準です。現時点は未公開の開発候補です。
+
+## 2コマ演習の実装との同期
+
+開発候補では `cvlesson.lesson.profile`、`install_packages`、`verify_install`、`prompt_context` を使い、登録済み機能・実際の関数シグネチャ・依存・版に基づく相談文を作ります。生成AIに架空のAPIを提案させず、既存の動くコードを出発点に変更します。画像生成でLoRAを使う場合は依存の事前検査が働きます。学校向けの標準演習は `lora=None` とし、Colabでの実推論確認を別途実施します。
