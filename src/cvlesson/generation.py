@@ -5,9 +5,12 @@
 from __future__ import annotations
 
 import hashlib
+from importlib import metadata
 from pathlib import Path
 import re
 from typing import Any
+
+from ._image_utils import oriented_rgb
 
 from . import loras
 from ._torch_utils import choose_torch_device, cuda_device_aliases, normalize_torch_device, torch_device_available
@@ -231,6 +234,9 @@ def load(
         base_model = adapter.base_model
         base_revision = adapter.base_revision
 
+    if adapter is not None:
+        _check_lora_dependencies()
+
     dtype = torch.float16 if device == "cuda" or device.startswith("cuda:") else torch.float32
     pipeline_class = AutoPipelineForImage2Image if task == "image-to-image" else AutoPipelineForText2Image
     load_kwargs: dict[str, Any] = {
@@ -275,6 +281,28 @@ def load(
     )
 
 
+def _check_lora_dependencies() -> None:
+    """Fail before model downloads for known LoRA dependency problems."""
+    try:
+        metadata.version("peft")
+    except metadata.PackageNotFoundError as exc:
+        raise GenerationError(
+            "LoRAにはPEFTが必要です。画像生成用のcv-data-lesson[diffusion]を"
+            "新しい環境に導入してください。LoRAなしならlora=Noneを選べます。"
+        ) from exc
+    try:
+        installed = metadata.version("torchao")
+    except metadata.PackageNotFoundError:
+        return  # Normal SDXL weights are not torchao-quantized.
+    match = re.match(r"^(\d+)\.(\d+)(?:\.(\d+))?", installed)
+    if match and tuple(int(part or 0) for part in match.groups()) < (0, 16, 0):
+        raise GenerationError(
+            f"torchao {installed} は登録LoRAのPEFT連携で既知の互換性問題があります。"
+            "画像生成専用の新しいランタイムで、PyTorchに合うtorchao/PEFTの組み合わせを"
+            "確認してください。LoRAなしならlora=Noneを明示してください。"
+        )
+
+
 def _open_rgb_image(image: Any) -> Any:
     try:
         from PIL import Image
@@ -282,9 +310,9 @@ def _open_rgb_image(image: Any) -> Any:
         raise GenerationError("画像の読み込みにはPillowが必要です。pip install 'cv-data-lesson[diffusion]'を実行してください。") from exc
     if isinstance(image, (str, Path)):
         with Image.open(image) as opened:
-            return opened.convert("RGB")
+            return oriented_rgb(opened)
     if isinstance(image, Image.Image):
-        return image.convert("RGB")
+        return oriented_rgb(image)
     raise TypeError("imageには画像ファイルのパスまたはPillow Imageを指定してください。")
 
 

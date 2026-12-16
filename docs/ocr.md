@@ -94,3 +94,7 @@ display.save("receipt.jpg", "results/receipt_ocr.png", result)
 - [PaddleOCR/PaddleX公式バージョン対応表](https://www.paddleocr.ai/main/en/version3.x/paddleocr_and_paddlex.html)
 
 このAPIはColab Python 3.13 CPUで、合成英数字画像とCC BY-NC 4.0の公開実レシート画像の実モデル推論を確認済みです。[Colab Notebook](../notebooks/colab/ocr_acceptance_test.ipynb)ではPNG・JPEG・WebP・Pillow Image、壊れた画像、日本語レシート画像を確認できます。日本語実画像の認識精度を評価したものではありません。GPU、他OS・他Python版の実機確認は未実施です。
+
+
+### 新規教材対応の開発候補（未公開）
+パス/Pillow ImageはEXIFの向きを補正し、polygonは表示上の向きと寸法を基準にします。`display.render(image, result)`と座標が一致します。元画像は変更しません。ColabのOCR専用CPUランタイムでは、旧教材でQC済みの`paddlepaddle==3.2.0`を別途導入する手順を継続します。今回の候補コミットでの実モデル推論は未確認です。

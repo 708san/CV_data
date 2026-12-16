@@ -39,6 +39,7 @@ vision = ["numpy>=1.23,<3", "Pillow>=9,<14", "transformers>=4.41,<6", "huggingfa
 diffusion = [
     "Pillow>=9,<14",
     "diffusers[torch]>=0.30,<1",
+    "peft>=0.21.2,<1",
     "transformers>=4.41,<6",
     "huggingface_hub>=0.23,<3",
 ]

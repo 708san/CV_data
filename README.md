@@ -4,6 +4,9 @@
 
 PyPI公開版は`pip install cv-data-lesson`で導入できます。データ本体はコードから分離し、元の出典または許諾済みartifactの固定Releaseから取得します。既存の[CV_sample_data](https://github.com/708san/CV_sample_data)は読み取り専用です。
 
+## 授業で試す画像を用意する
+学校指定の画像生成AIで架空のテスト画像を作り、手元の画像として試すこともできます。使い方と注意点は[AI改造ガイド](docs/ai-coding-guide.md)へ。新規2コマ教材と互換性改善は開発中です。候補版の技術別設定・実装APIのプロンプト生成・導入元確認はcvlesson.lessonを使用します（未公開）。
+
 ## まず使う
 
 短い導入は[まず試す](docs/quickstart.md)、機能とOSごとの選び方は[インストール案内](docs/installation.md)を参照してください。
@@ -199,3 +202,7 @@ python -m cvlesson.audit festival_icons --check-images --check-similar --report 
 ```
 
 トマトの葉は `festival_icons` を `tomato_leaves` に変更します。GitHub Actionsの手動ワークフローからも実行できます。[詳しい手順](docs/phase1-release-audit.md)をご覧ください。画像の検査は権利の審査とは別です。
+
+### 2コマ演習用の開発候補
+
+`cvlesson.lesson` は授業で使う追加依存・公開API・サンプルデータ・生成AI向けの相談文を実装から取得します。`lesson.verify_install(version=..., commit=...)` で開発候補と公開済みの同番号版を区別します。EXIF付き画像の推論と表示は同じ補正後の座標を使用し、LoRA使用時の依存関係をモデル取得前に確認します。実際のColab推論は確認待ちです。

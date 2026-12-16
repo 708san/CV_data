@@ -5,6 +5,8 @@ from io import BytesIO
 from pathlib import Path
 from typing import Any
 
+from ._image_utils import oriented_rgb
+
 
 class DisplayError(RuntimeError):
     """画像表示用の変換・描画で発生したエラー。"""
@@ -15,6 +17,7 @@ def render(
     result: Any = None,
     *,
     mask_alpha: int = 110,
+    show_labels: bool = True,
     max_detections: int | None = None,
     max_ocr_lines: int | None = None,
 ):
@@ -26,11 +29,14 @@ def render(
     場合は``max_detections=None``を指定してください。推論結果そのものは変更しません。
     OCRは``max_ocr_lines``を指定した場合だけ、信頼度の高い行を指定数まで表示します。
     OCRResultの全行と文字列は保持されます。
+    show_labels=Falseでは枠・ポリゴン・マスクのみを描画します。
     入力画像や推論結果は変更しません。
     """
     Image, ImageDraw, ImageFont = _pillow()
     if not isinstance(mask_alpha, int) or isinstance(mask_alpha, bool) or not 0 <= mask_alpha <= 255:
         raise ValueError("mask_alphaは0から255の整数で指定してください。")
+    if not isinstance(show_labels, bool):
+        raise ValueError("show_labelsはTrueまたはFalseで指定してください。")
     _validate_max_detections(max_detections)
     _validate_max_ocr_lines(max_ocr_lines)
     canvas = _open_rgb(image, Image)
@@ -38,7 +44,7 @@ def render(
         return canvas
 
     draw = ImageDraw.Draw(canvas, "RGBA")
-    font = _font(ImageFont)
+    font = _font(ImageFont) if show_labels else None
     items = list(result) if isinstance(result, (list, tuple)) else [result]
     items = _limit_detection_items(items, max_detections)
     label_obstacles = _collect_label_obstacles(items)
@@ -68,6 +74,7 @@ def show(
     result: Any = None,
     *,
     mask_alpha: int = 110,
+    show_labels: bool = True,
     max_detections: int | None = None,
     max_ocr_lines: int | None = None,
 ):
@@ -76,6 +83,7 @@ def show(
         image,
         result,
         mask_alpha=mask_alpha,
+        show_labels=show_labels,
         max_detections=max_detections,
         max_ocr_lines=max_ocr_lines,
     )
@@ -94,6 +102,7 @@ def save(
     result: Any = None,
     *,
     mask_alpha: int = 110,
+    show_labels: bool = True,
     max_detections: int | None = None,
     max_ocr_lines: int | None = None,
 ) -> Path:
@@ -103,6 +112,7 @@ def save(
         image,
         result,
         mask_alpha=mask_alpha,
+        show_labels=show_labels,
         max_detections=max_detections,
         max_ocr_lines=max_ocr_lines,
     )
@@ -133,9 +143,9 @@ def _open_rgb(image: Any, image_module: Any):
         if not path.is_file():
             raise FileNotFoundError(f"画像ファイルが見つかりません: {path}")
         with image_module.open(path) as opened:
-            return opened.convert("RGB")
+            return oriented_rgb(opened)
     if isinstance(image, image_module.Image):
-        return image.convert("RGB")
+        return oriented_rgb(image)
     raise TypeError("imageには画像ファイルのパスまたはPillow Imageを指定してください。")
 
 
@@ -249,8 +259,9 @@ def _draw_detection(
         raise DisplayError("検出boxは(x_min, y_min, x_max, y_max)の4値が必要です。")
     _check_box(box, size)
     draw.rectangle(box, outline=(255, 190, 0, 255), width=3)
-    text = f"{detection.label} {float(detection.score):.2f}"
-    _draw_label(draw, box, text, font, size, obstacles, occupied_labels)
+    if font is not None:
+        text = f"{detection.label} {float(detection.score):.2f}"
+        _draw_label(draw, box, text, font, size, obstacles, occupied_labels)
 
 
 def _draw_ocr_line(
@@ -271,6 +282,8 @@ def _draw_ocr_line(
         if not (0 <= x <= size[0] and 0 <= y <= size[1]):
             raise DisplayError("OCR polygonが画像の範囲外です。")
     draw.polygon(polygon, outline=(0, 210, 255, 255), width=3)
+    if font is None:
+        return
     box = (
         min(point[0] for point in polygon),
         min(point[1] for point in polygon),

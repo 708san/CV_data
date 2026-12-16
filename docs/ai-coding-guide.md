@@ -101,3 +101,18 @@ Orange Fruitは`datasets.get("orange_fruit")`でオレンジの見た目5カテ�
 - `datasets.get("brazil_road_potholes")`：ブラジルの道路画像2,235枚と穴マスクを取得します。穴領域を画像上に示し、位置や面積、予測結果を比べられます。道路の記録などは使用例です。日本の通学路の安全性や修繕の必要性は判定しません。
 - `datasets.get("click_trash")`：屋外のごみ画像1,126枚と位置を示すbboxを取得します。ごみの位置検出や画像上の記録、清掃活動の共有などに応用できます。画像はインドで撮影され、日本の街を代表しません。分別・危険性は判定しません。
 - `datasets.get("obstacles_assistance")`：歩道画像1,250枚から段差・柵・穴・ポール候補のbboxを取得します。物体の位置記録や地図への表示などに応用できます。物体が通行を妨げるか、移動できるかはモデルだけで判断せず、地域の人・当事者が現地で確認してください。
+
+
+## 新規2コマ演習：自分の画像がない場合
+
+学校が許可した画像生成AI（例：Gemini）に、架空の試験用画像を依頼して保存し、Notebookにアップロードすることもできます。例：机の上にラベルのないボトル3本が並ぶ写真風画像、架空の文化祭案内、背景の異なる果物の画像。生成した画像の文字や個数は指示どおりとは限らないため、実画像を見て期待する結果を決めます。実在する人物、個人情報、機密資料は外部サービスへ送らないでください。生成画像だけで現実の性能を評価したことにはなりません。実用性は実写でも確認します。
+
+開発候補ブランチでは`display.render/show/save(..., show_labels=False)`を復元し、枠などを残して文字ラベルを非表示にできます。公開版への反映は受け入れ完了後です。
+
+
+### 新規2コマ演習の候補版API
+`from cvlesson import lesson`から`lesson.profile(method)`で技術・extra・サンプルID、`lesson.prompt_context(method)`で実装と一致する関数シグネチャと制限を取得できます。methodはocr/detection/segmentation/generation/classification/regressionです。これらはモデルやデータをダウンロードしません。候補版は`lesson.verify_install(version=...,commit=...)`で固定コミットを確認します。OCR/検出/分割の位置はEXIF補正後画像が基準です。現時点は未公開の開発候補です。
+
+## 2コマ演習の実装との同期
+
+開発候補では `cvlesson.lesson.profile`、`install_packages`、`verify_install`、`prompt_context` を使い、登録済み機能・実際の関数シグネチャ・依存・版に基づく相談文を作ります。生成AIに架空のAPIを提案させず、既存の動くコードを出発点に変更します。画像生成でLoRAを使う場合は依存の事前検査が働きます。学校向けの標準演習は `lora=None` とし、Colabでの実推論確認を別途実施します。
