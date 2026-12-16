@@ -74,3 +74,7 @@ result.save("park_icon.png")
 ## Colabで動作を試す
 
 [画像生成・LoRAの確認NotebookをColabで開く](https://colab.research.google.com/github/708san/CV_data/blob/codex/library-ocr-runtime/notebooks/colab/generation_smoke_test.ipynb)か、[Notebookの内容](../notebooks/colab/generation_smoke_test.ipynb)を確認できます。T4 GPUではSDXLとLoRA、CPUではTiny-SDを確認します。Image-to-ImageはSDXLとGPUで実行し、Tiny-SDでは拒否されることを確認します。初回はモデルを取得するため大きな空き容量が必要です。Colab上で実行するまでは、今回の自動切替を実環境テスト済みとは扱いません。
+
+
+### 開発候補：LoRA互換性
+登録LoRAの既定利用に必要なPEFTをdiffusion extraへ追加し、PEFT不足またはインストール済み旧torchao（0.16.0未満）をモデル取得前に検出します。新規授業ではまず`generation.load(lora=None)`を使います。CPUでは384×384・10ステップの軽量設定を実習例にできます（所要時間は実環境で確認）。LoRAの新規実機検証は未実施です。

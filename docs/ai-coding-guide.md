@@ -108,3 +108,7 @@ Orange Fruitは`datasets.get("orange_fruit")`でオレンジの見た目5カテ�
 学校が許可した画像生成AI（例：Gemini）に、架空の試験用画像を依頼して保存し、Notebookにアップロードすることもできます。例：机の上にラベルのないボトル3本が並ぶ写真風画像、架空の文化祭案内、背景の異なる果物の画像。生成した画像の文字や個数は指示どおりとは限らないため、実画像を見て期待する結果を決めます。実在する人物、個人情報、機密資料は外部サービスへ送らないでください。生成画像だけで現実の性能を評価したことにはなりません。実用性は実写でも確認します。
 
 開発候補ブランチでは`display.render/show/save(..., show_labels=False)`を復元し、枠などを残して文字ラベルを非表示にできます。公開版への反映は受け入れ完了後です。
+
+
+### 新規2コマ演習の候補版API
+`from cvlesson import lesson`から`lesson.profile(method)`で技術・extra・サンプルID、`lesson.prompt_context(method)`で実装と一致する関数シグネチャと制限を取得できます。methodはocr/detection/segmentation/generation/classification/regressionです。これらはモデルやデータをダウンロードしません。候補版は`lesson.verify_install(version=...,commit=...)`で固定コミットを確認します。OCR/検出/分割の位置はEXIF補正後画像が基準です。現時点は未公開の開発候補です。

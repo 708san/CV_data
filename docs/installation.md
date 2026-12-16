@@ -116,3 +116,7 @@ print("MPS:", torch.backends.mps.is_available())
 - [PaddleOCR 3.1.0の推論インストール](https://www.paddleocr.ai/v3.1.0/en/version3.x/installation.html)
 - [PaddleOCR 3.1.0 OCR推論API](https://www.paddleocr.ai/v3.1.0/en/version3.x/pipeline_usage/OCR.html)
 - [PaddleOCRとPaddleXの対応バージョン](https://www.paddleocr.ai/main/en/version3.x/paddleocr_and_paddlex.html)
+
+
+## 新規2コマ演習の開発候補（未公開）
+OCRは専用CPUランタイム、他のモデルはPyTorch系ランタイムに分離します。授業の候補コミットは`cvlesson.lesson.install_packages()`で指定し、`verify_install()`でPEP 610の取得元とcommit_idを確認します。公開版と候補の版表示が同じでも同一とはみなしません。diffusion extraには既定LoRAに必要なPEFTを追加しました。登録LoRAを使う際、古いtorchaoがある場合はモデル取得前にエラーを出します。自動的なpip更新やPEFT内部の書換えは行わず、LoRAなしを明示するか、実機で互換性を確認した環境へ切り替えます。旧QCで確認済みのtorchao 0.18.0は環境例であり、任意のPyTorchでの動作保証ではありません。

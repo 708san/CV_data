@@ -15,7 +15,7 @@
 
 受け入れ条件：show_labels=Falseで枠等を保持しラベルを描画しないこと、既定表示および件数制限の互換性、新規教材は試験画像の入手に行き詰まらず、生成画像と実写の評価の区別を明示すること。実行していないColabやモデルを合格扱いしない。
 
-進捗：show_labelsをrender/show/saveに復元。対象display.pyを抽出したローカル隔離テストで新規5件成功（既定、False、件数上限、show/save、誤った型）。全リポジトリテスト、CI、Colab実機は未確認。OCR/LoRAの修正と新規教材の受け入れは継続。
+進捗：show_labelsをrender/show/saveに復元。対象display.pyを抽出したローカル隔離テストで新規5件成功（既定、False、件数上限、show/save、誤った型）。全リポジトリテスト、CI、Colab実機は未確認。続いて画像入力のEXIF統一、LoRAのPEFT依存復元と旧torchao事前検出、lessonモジュール（技術別設定・API文・固定commitの検証）を実装。全155件のネットワーク不要テスト成功。Colab実機でのOCR/PaddlePaddle・LoRA互換性と授業時間の検証は継続。
 
 ## 今回の作業単位：初回公開フィードバックから0.1.6までの引き継ぎ文書
 

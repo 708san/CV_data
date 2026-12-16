@@ -142,3 +142,7 @@ for item in objects:
 | SAM ViT-B | `70c1a07f894ebb5b307fd9eaaee97b9dfc16068f` | Apache-2.0 ([model card](https://huggingface.co/facebook/sam-vit-base/tree/70c1a07f894ebb5b307fd9eaa97b9dfc16068f)) | safetensors約375 MB。Hub上の全ファイルは約1.13 GB | Colab T4でboolマスクと重ね合わせ表示を確認 |
 
 Hugging FaceのTransformers公式手順に沿ってSAMの枠・点プロンプトとマスク後処理を実装しています（[Mask Generation task guide](https://huggingface.co/docs/transformers/tasks/mask_generation)）。固定revision、モデルカード上のライセンス表示、容量は2026-11-13に確認しました。Colab T4でモデル実取得と合成画像の推論を確認済みです。CPU推論は同じ固定モデルを使うため、GPUより大幅に遅くなる可能性があります。CPUの実測、他環境との互換性、実データでの精度評価は未確認です。通常のテストではモデル重みをダウンロードしません。
+
+
+### 新規教材対応の開発候補（未公開）
+EXIF Orientationを補正した画像の寸法が検出枠・SAMの点/枠・マスクの基準になります。入力を`display.render(image)`で表示・確認すると同じ寸法を得られます。補正済み画像は二重回転しません。元画像・データセットの座標注釈は変更しません。
