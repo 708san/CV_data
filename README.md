@@ -4,6 +4,9 @@
 
 PyPI公開版は`pip install cv-data-lesson`で導入できます。データ本体はコードから分離し、元の出典または許諾済みartifactの固定Releaseから取得します。既存の[CV_sample_data](https://github.com/708san/CV_sample_data)は読み取り専用です。
 
+## 授業で試す画像を用意する
+学校指定の画像生成AIで架空のテスト画像を作り、手元の画像として試すこともできます。使い方と注意点は[AI改造ガイド](docs/ai-coding-guide.md)へ。新規2コマ教材と互換性改善は開発中です。
+
 ## まず使う
 
 短い導入は[まず試す](docs/quickstart.md)、機能とOSごとの選び方は[インストール案内](docs/installation.md)を参照してください。
